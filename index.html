@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GDDECOR AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d18;color:white;font-family:Arial,sans-serif;padding:22px}
+h1{color:#8b7cff;text-align:center;font-size:32px}
+p{text-align:center;color:#aab1c8}
+main{max-width:500px;margin:auto}
+.panel{background:#151c30;padding:20px;border-radius:20px;margin-top:20px}
+textarea{width:100%;height:110px;background:#0b1120;color:white;border:1px solid #394363;border-radius:12px;padding:14px;font-size:16px}
+button{width:100%;padding:15px;margin-top:12px;border:0;border-radius:12px;background:#7865ff;color:white;font-weight:bold;font-size:16px}
+#result{min-height:180px;border:1px dashed #626b91;border-radius:12px;margin-top:15px;padding:15px;color:#c5caff}
+</style>
+</head>
+<body>
+<main>
+<h1>GDDECOR AI</h1>
+<p>Твой помощник по созданию декора в Geometry Dash</p>
+<div class="panel">
+<h3>Опиши свой декор</h3>
+<textarea id="prompt" placeholder="Например: неоновый фиолетовый город..."></textarea>
+<button onclick="generate()">Создать декор ✨</button>
+<div id="result">Твой будущий декор появится здесь.</div>
+<button onclick="save()">Сохранить идею</button>
+</div>
+</main>
+<script>
+function generate(){
+let p=document.getElementById('prompt').value.trim();
+if(!p){alert('Сначала опиши декор!');return}
+document.getElementById('result').innerHTML=
+'<b>ТВОЯ ИДЕЯ</b><br><br>'+p.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+
+'<br><br>Этап 1: Концепция готова!<br>Этап 2: Планирование декора<br>Этап 3: Подготовка объектов';
+}
+function save(){
+let p=document.getElementById('prompt').value;
+if(p){localStorage.setItem('gddecor_idea',p);alert('Идея сохранена!')}
+}
+</script>
+</body>
+</html
+>
